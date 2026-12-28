@@ -1,0 +1,16 @@
+[
+  {
+    "id": "S1",
+    "title": "大学生学习提醒实验",
+    "source": "https://oreopoulos.faculty.economics.utoronto.ca/wp-content/uploads/2020/05/oreopoulos-et-al-when-studying-and-nudging-dont-go-as-planned-nber-25036-2020.pdf#page=3",
+    "type": "分组方式",
+    "text": "研究团队在三所高校评估低成本学习支持项目。研究者随机分派九千多名学生，以比较在线制定每周学习计划、收到短信学习提醒或教练建议等做法的效果。研究没有发现这些方案在学分积累、课程成绩或继续修读方面产生显著影响。"
+  },
+  {
+    "id": "S2",
+    "title": "纽约市 2021 年高中生调查",
+    "source": "https://www.nyc.gov/site/doh/data/data-sets/nyc-youth-risk-behavior-survey-public-use-data.page",
+    "type": "适用范围",
+    "text": "纽约市在 2021 年的高中生健康行为调查中抽取的学校比以往少。调查设计用于提供全市层面的估计，未以各行政区或社区服务中心辖区为单位设计估计。计算相应总体比例时需要使用调查权重。"
+  }
+]

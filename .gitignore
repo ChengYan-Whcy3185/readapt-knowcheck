@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.db*
+.env
+*.log
+.venv/
+frontend/dist-vercel/
+.vercel/
+vercel-ready/
+vercel-ready-fixed/
