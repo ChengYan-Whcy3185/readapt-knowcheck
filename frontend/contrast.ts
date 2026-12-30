@@ -159,6 +159,15 @@ const sampleScope: ContrastQuiz = {
   },
 }
 
+const methodExample: ContrastQuiz = {
+  ...allocation,
+  quote: '20 名学生阅读相同的英文摘要，自行决定是否打开术语提示。',
+  conditions: ['自行决定是否打开术语提示', '按抽签结果打开或关闭术语提示'],
+  scenario: '20 名学生阅读相同的英文摘要，{condition}。研究者比较两组的平均正确率。',
+  question: '学生原有的学习动机，能否通过主动选组影响比较结果？',
+  explanation: '自行决定时，学习动机可能同时影响是否打开提示与答题表现。按抽签结果执行排除了直接选组，不能仅凭分组方法断定提示有效。',
+}
+
 export function exampleContrast(text: string) {
-  return [allocation, sampleScope].find(quiz => text.includes(quiz.quote))
+  return [allocation, sampleScope, methodExample].find(quiz => text.includes(quiz.quote))
 }

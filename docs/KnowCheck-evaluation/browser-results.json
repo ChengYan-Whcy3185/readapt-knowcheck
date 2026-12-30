@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "id": "S1",
+      "method": "file",
+      "imported": true,
+      "feedback_transfer_and_quote": true,
+      "import_ui_seconds": 0.036,
+      "prompt_sha256": "299d15c639ff5f8db8768322b5a6eb5a8576338460afaa787911369b8da4042b"
+    },
+    {
+      "id": "S2",
+      "method": "paste",
+      "imported": true,
+      "feedback_transfer_and_quote": true,
+      "import_ui_seconds": 0.066,
+      "prompt_sha256": "4a3078fc39ef98713777f6cdf3799ade8ab94e3cd523b302070a1efdf22d0f73"
+    }
+  ],
+  "controlled_defects": [
+    {
+      "defect": "wrong_quote",
+      "browser": "blocked",
+      "message": "引文与当前段落不匹配，请核对选段和题组。"
+    },
+    {
+      "defect": "duplicate_option",
+      "browser": "blocked",
+      "message": "对照题存在重复选项。"
+    },
+    {
+      "defect": "second_slot",
+      "browser": "blocked",
+      "message": "对照题情境需要且只能包含一个 {condition}。"
+    },
+    {
+      "defect": "wrong_answer",
+      "browser": "accepted",
+      "needs_semantic_review": true
+    },
+    {
+      "defect": "unrelated_transfer",
+      "browser": "accepted",
+      "needs_semantic_review": true
+    }
+  ],
+  "rehearsal": {
+    "open_seconds": 0.21,
+    "feedback_seconds": 0.59,
+    "transfer_seconds": 0.91,
+    "source_seconds": 1.04
+  },
+  "browser_model_requests": 0
+}

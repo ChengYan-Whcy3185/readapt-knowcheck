@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import {computed, nextTick, onBeforeUnmount, ref} from 'vue'
+import PracticeReview from './PracticeReview.vue'
 import {codexTask, conditionSlot, exampleContrast, parseContrast, validateContrast, type ContrastQuiz, type ContrastResult} from './contrast'
 
 const props = defineProps<{
   text: string
+  standalone?: boolean
+  prompt?: string
+  raw?: string
   online: boolean
   provider: string
   generate: (text: string, signal: AbortSignal) => Promise<unknown>
 }>()
-const emit = defineEmits<{locate: [quote: string]}>()
+const emit = defineEmits<{locate: [quote: string], restart: []}>()
 const method = ref<'codex' | 'api'>('codex')
 const pending = ref(false)
 const message = ref('')
@@ -141,7 +145,9 @@ function outcome(index: number, correctAnswer: number) {
   return `${response.choice === correctAnswer ? '答对' : '答错'} · ${response.confidence}`
 }
 
+defineExpose({start})
 function restart() {
+  if (props.standalone) return emit('restart')
   quiz.value = undefined
   pasted.value = ''
   error.value = message.value = ''
@@ -157,10 +163,10 @@ function dispute() {
 </script>
 
 <template>
-  <div class="contrast-check">
+  <div class="contrast-check" style="overflow-wrap:anywhere">
     <template v-if="!quiz">
       <p>比较两个只改变一项条件的案例，看看你能否判断论文结论的适用范围。</p>
-      <div class="methods">
+      <div v-if="!standalone" class="methods">
         <button :class="{on:method==='codex'}" :aria-pressed="method==='codex'" :disabled="pending" @click="selectMethod('codex')">交给 Codex 生成</button>
         <button :class="{on:method==='api'}" :aria-pressed="method==='api'" :disabled="pending" @click="selectMethod('api')">使用模型 API</button>
       </div>
@@ -182,7 +188,7 @@ function dispute() {
           <button class="primary" :disabled="pending" @click="generate">{{ pending ? '正在生成…' : '发送选段并生成' }}</button>
         </template>
       </template>
-      <button v-if="example" class="on" :disabled="pending" @click="start(example, '已审核的离线示例')">体验离线示例</button>
+      <button v-if="example" class="on" :disabled="pending" @click="start(validateContrast(example, text), '已审核的离线示例')">体验离线示例</button>
       <p v-if="message" role="status">{{ message }}</p>
       <p class="warn" v-if="error" role="alert">{{ error }}</p>
     </template>
@@ -236,6 +242,7 @@ function dispute() {
       <div v-if="responses[2]">你的判断 · {{ quiz.transfer.options[responses[2].choice] }}</div>
       <div>参考判断 · {{ quiz.transfer.options[quiz.transfer.answer] }}</div>
       <p>{{ quiz.transfer.explanation }}</p>
+      <PracticeReview :quiz="quiz" :responses="responses" :source="source" :text="text" :prompt="prompt" :raw="raw"/>
       <button class="on" @click="emit('locate', quiz.quote)">返回原文并高亮</button>
       <button @click="dispute">题目有疑问</button>
       <button @click="restart">换一套题</button>

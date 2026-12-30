@@ -8,6 +8,7 @@ import {importPdf,type Preview} from './pdf'
 import {analyze,route} from './path'
 import {checks} from './diagnostic'
 import Paper from './Paper.vue'
+import PassagePicker from './PassagePicker.vue'
 import ContrastCheck from './ContrastCheck.vue'
 import {cloud, pdfLimit, readArchive, saveArchive, saveOriginal, clearArchive} from './browserStorage'
 import type {Evidence} from './evidence'
@@ -98,6 +99,11 @@ function locate(i:number,text:string){
  jump(i)
  quote.value=text
  nextTick(()=>document.querySelector('p.active mark')?.scrollIntoView({block:'center'}))
+}
+function practiceAt(index:number) {
+ clearTimeout(scrolling)
+ focus(index,true)
+ panel.value='真懂了吗？'
 }
 function jump(i:number){
  panel.value='';focus(i,true)
@@ -227,7 +233,7 @@ function scrollRead(e:Event){
  const box=e.currentTarget as HTMLElement
  clearTimeout(scrolling)
  scrolling=window.setTimeout(()=>{
-  if(original.value?.show)return
+  if(original.value?.show || panel.value)return
   const b=box.getBoundingClientRect()
   const current=document.getElementById('p'+doc.value.at)?.getBoundingClientRect()
   if(!current||current.bottom>b.top&&current.top<b.bottom)return
@@ -391,6 +397,7 @@ onMounted(async()=>{
 <div>{{path[step]?.tip}}</div>
 <button v-if="path[step+1]" class="follow" @click="jump(path[step+1].start)">下一节 · {{path[step+1].name}} →</button>
 </div>
+<PassagePicker :texts="texts" :at="doc.at" compact @pick="practiceAt"/>
 <div v-if="pageBlank" class="tip">此页没有可选文字。可直接查看图表或翻页。段落讲解暂不可用。</div>
 <template v-else>
 <button class="on" @click="panel='真懂了吗？'">换个条件试试 · 真懂了吗？ →</button>
@@ -436,6 +443,7 @@ onMounted(async()=>{
 <small v-if="s.track">累计阅读 {{format(sum.t)}} · 回读 {{sum.r}} 次</small>
 </template></section></div>
 <div class="mask" v-show="panel" @click.self="panel=''"><div class="dialog"><div class="row"><h2>{{panel}}</h2><button @click="panel=''">✕</button></div>
+<div v-if="ready && panel==='真懂了吗？'" class="exercise-selection"><small>选段 · 第 {{doc.at+1}} 段</small><div>{{part.text}}</div></div>
 <ContrastCheck v-if="ready && panel==='真懂了吗？'" :key="s.current+':'+doc.at"
  :text="part.text" :online="online" :provider="provider" :generate="generateContrast"
  @locate="locate(doc.at,$event)"/>
